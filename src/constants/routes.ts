@@ -68,3 +68,7 @@ export const ADMIN_ARCHIVE = `${ADMIN_DASHBOARD}/archive`;
 export const PUBLIC_ARCHIVE = "/archive";
 
 export const ACTIVITY_ZONE_SETTINGS = `${ACTIVITY_ZONES}/settings`;
+
+export const ADMIN_EVENTS = `${ADMIN_DASHBOARD}/events`;
+
+export const PUBLIC_EVENTS = "/events";

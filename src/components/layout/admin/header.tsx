@@ -12,6 +12,7 @@ import {
   ACCESS_CONTROL,
   ACTIVITY_ZONE_SETTINGS,
   ADMIN_ARCHIVE,
+  ADMIN_EVENTS,
   ADMIN_GALLERY,
   ADMIN_NOTIFICATION_SETTINGS,
   ADMIN_CHECK_IN_LOCATION_SETTINGS,
@@ -87,6 +88,13 @@ const Header = () => {
     [ADMIN_GALLERY]: {
       label: "Gallery",
     },
+    [ADMIN_EVENTS]: {
+      label: "Events",
+    },
+    [`${ADMIN_EVENTS}/new`]: {
+      label: "New Event",
+      isSub: true,
+    },
     [ADMIN_ARCHIVE]: {
       label: "Archive",
     },
@@ -106,7 +114,9 @@ const Header = () => {
 
   const pathlabel =
     pathLabels[pathname] ||
-    (pathname.startsWith(`${ADMIN_ARCHIVE}/`)
+    (pathname.startsWith(`${ADMIN_EVENTS}/`)
+      ? { label: "Event", isSub: true }
+      : pathname.startsWith(`${ADMIN_ARCHIVE}/`)
       ? { label: "Archive Folder", isSub: true }
       : { label: "Route" });
 

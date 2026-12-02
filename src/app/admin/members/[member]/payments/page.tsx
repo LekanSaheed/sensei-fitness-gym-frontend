@@ -130,6 +130,7 @@ const MemberPaymentsPage = () => {
             { label: "Plan", value: b.subscriptionFeeSnapshot },
             { label: "Registration", value: b.registrationFeeSnapshot },
             { label: "Trainer", value: b.trainerFeeSnapshot },
+            { label: "Event", value: b.eventFeeSnapshot },
           ].filter((x) => x.value);
 
           return {
@@ -156,7 +157,7 @@ const MemberPaymentsPage = () => {
                 {parts.map((x) => (
                   <li key={x.label}>
                     <span className="text-gray-500">{x.label}:</span>{" "}
-                    <span className="font-medium">{FormatNumber.ngnAmount(x.value)}</span>
+                    <span className="font-medium">{FormatNumber.ngnAmount(x.value || 0)}</span>
                   </li>
                 ))}
               </ul>

@@ -17,9 +17,11 @@ import {
   ReceiptText,
   SecurityUser,
   Setting2,
+  Ticket,
 } from "iconsax-react";
 import {
   ADMIN_ARCHIVE,
+  ADMIN_EVENTS,
   ADMIN_GALLERY,
   ADMIN_NOTIFICATION_SETTINGS,
   ADMIN_CHECK_IN_LOCATION_SETTINGS,
@@ -80,6 +82,7 @@ export const routesAndTheirPermissions: Record<string, Permission[]> = {
   [ADMIN_CHECK_IN_LOCATION_SETTINGS]: ["manage_check_in_location"],
   [ADMIN_GALLERY]: ["manage_gallery", "manage_archive"],
   [ADMIN_ARCHIVE]: ["manage_archive"],
+  [ADMIN_EVENTS]: ["manage_events"],
 };
 
 export const admin_side_bar: IMenu[] = [
@@ -138,6 +141,12 @@ export const admin_side_bar: IMenu[] = [
     label: "Content",
     links: [
       {
+        label: "Events",
+        path: ADMIN_EVENTS,
+        icon: Ticket,
+        permissions: routesAndTheirPermissions[ADMIN_EVENTS],
+      },
+      {
         label: "Gallery",
         path: ADMIN_GALLERY,
         icon: Gallery,
@@ -168,6 +177,7 @@ export const admin_side_bar: IMenu[] = [
 export const landing_page_nav_links: { label: string; path: string }[] = [
   { label: "Home", path: "/" },
   { label: "About Us", path: "/about" },
+  { label: "Events", path: "/events" },
   { label: "Archive", path: "/archive" },
   { label: "Contact", path: "/#contact-us" },
 ];

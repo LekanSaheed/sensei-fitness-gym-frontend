@@ -35,5 +35,9 @@ export const api = createApi({
     "notification-settings",
     "gallery",
     "archive",
+    "events",
+    "my-events",
+    "event-registrations",
+    "event-helpers",
   ],
 });

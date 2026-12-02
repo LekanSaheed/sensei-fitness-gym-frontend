@@ -118,6 +118,9 @@ const subscriptionApi = api.injectEndpoints({
           /** true when the plan was queued behind a running one */
           scheduled?: boolean;
           startDate?: string;
+          purpose?: "plan" | "event";
+          event?: { title: string; slug: string };
+          registrationStatus?: string;
         }>,
         string
       >({

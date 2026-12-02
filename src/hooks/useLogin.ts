@@ -45,7 +45,12 @@ const useLogin = () => {
             return router.push(ADMIN_DASHBOARD);
           }
 
-          router.push(DASHBOARD);
+          // Back to the event they were registering for
+          router.push(
+            return_url && /^\/events\/[\w-]+$/.test(return_url)
+              ? return_url
+              : DASHBOARD
+          );
         });
       }
     }

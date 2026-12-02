@@ -161,6 +161,12 @@ const PaymentsPage = () => {
               type: "currency",
             },
             {
+              label: "Event Fee",
+              value: breakdown?.eventFeeSnapshot || 0,
+              hide: !breakdown?.eventFeeSnapshot,
+              type: "currency",
+            },
+            {
               label: "Trainer Fee",
               value: breakdown?.trainerFeeSnapshot,
               hide:
@@ -172,9 +178,9 @@ const PaymentsPage = () => {
           return {
             id,
             ...row,
-            userDetails: `${row?.user?.firstname || ""} ${
-              row?.user?.lastname || ""
-            }`,
+            userDetails: row?.user
+              ? `${row.user.firstname || ""} ${row.user.lastname || ""}`
+              : `${row?.payer?.name || ""} (guest)`,
             status: (
               <div className="inline-flex items-center">
                 <div

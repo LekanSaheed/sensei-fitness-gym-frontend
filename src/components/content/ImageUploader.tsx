@@ -24,7 +24,10 @@ const ImageUploader = ({
   compact = false,
 }: {
   eventId?: string;
-  onUploaded?: (count: number) => void;
+  onUploaded?: (
+    count: number,
+    uploaded: { _id: string; url: string }[]
+  ) => void;
   compact?: boolean;
 }) => {
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -99,7 +102,9 @@ const ImageUploader = ({
 
       if (eventId) fetch("/admin/api/revalidate?tag=archive").catch(() => null);
 
-      onUploaded?.(res.data.data?.uploaded.length || 0);
+      const uploaded = res.data.data?.uploaded || [];
+
+      onUploaded?.(uploaded.length, uploaded);
     } else {
       toast.error(res.data?.error || DEFAULT_ERROR_MESSAGE);
     }

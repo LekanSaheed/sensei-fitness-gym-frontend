@@ -4,6 +4,7 @@ import ActivityZoneNotice from "@/components/ActivityZoneNotice";
 import CheckInCalendar from "@/components/CheckInCalendar";
 import Leaderboard from "@/components/dashboard/Leaderboard";
 import StatTiles from "@/components/dashboard/StatTiles";
+import UpcomingEvents from "@/components/dashboard/UpcomingEvents";
 import TodayCard from "@/components/dashboard/TodayCard";
 import QuickActions from "@/components/QuickActions";
 import SubscriptionCard from "@/components/subscription-card";
@@ -19,6 +20,7 @@ const UserHomePage = () => {
       </div>
       <QuickActions />
       <SubscriptionCard />
+      <UpcomingEvents />
       <CheckInCalendar />
       <Leaderboard compact />
     </div>

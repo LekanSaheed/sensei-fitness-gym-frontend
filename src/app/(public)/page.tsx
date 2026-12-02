@@ -1,5 +1,7 @@
 import AboutUs from "@/components/landing-page/about-us";
 import ArchiveGlimpse from "@/components/landing-page/archive-glimpse";
+import EventsGlimpse from "@/components/landing-page/events-glimpse";
+import { fetchEvents } from "@/utils/club-events";
 import ContactUs from "@/components/landing-page/contact-us";
 import GetFamiliar from "@/components/landing-page/get-familiar";
 import HeroSection from "@/components/landing-page/hero";
@@ -22,7 +24,10 @@ const HomePage = async () => {
 
   const plans = data?.data?.plans || [];
 
-  const archive = await fetchPublicArchive(4);
+  const [archive, upcoming] = await Promise.all([
+    fetchPublicArchive(4),
+    fetchEvents(3),
+  ]);
 
   return (
     <div>
@@ -31,6 +36,7 @@ const HomePage = async () => {
       <AboutUs />
       <VisionAndMission />
       <GetFamiliar />
+      <EventsGlimpse events={upcoming.events} total={upcoming.total} />
       <ArchiveGlimpse events={archive.events} total={archive.total} />
       <OurPlans plans={plans} />
       <ContactUs />

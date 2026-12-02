@@ -5,7 +5,10 @@ export type PaymentLogStatus = "pending" | "successful" | "failed" | "expired";
 
 interface PaymentLog {
   _id: string;
-  user: Pick<IUser, "firstname" | "lastname" | "email" | "_id">;
+  /** Missing when a guest paid for an event */
+  user?: Pick<IUser, "firstname" | "lastname" | "email" | "_id">;
+  /** Who paid for an event */
+  payer?: { name: string; email: string };
   /** null for a registration-fee-only payment */
   plan: string | null;
   subscription: string | null;
@@ -17,6 +20,7 @@ interface PaymentLog {
     trainerFeeSnapshot: number;
     planNameSnapshot: string;
     planDurationSnapshot: number;
+    eventFeeSnapshot?: number;
   };
   status: PaymentLogStatus;
   createdAt: string;
